@@ -1,0 +1,12 @@
+<div
+  class="group p-6 rounded-2xl border border-border hover:border-brand transition-all hover:-translate-y-1 bg-surface dark:bg-surface-dark">
+  <div class="flex justify-between items-start mb-4">
+    <span class="font-semibold text-ink">{{ name() }}</span>
+    <span class="text-sm font-bold text-brand">{{ level() }}%</span>
+  </div>
+  <div class="w-full bg-subtle rounded-full h-2">
+    <div
+      class="bg-gradient-brand h-2 rounded-full"
+      [style.width.%]="level()"></div>
+  </div>
+</div>

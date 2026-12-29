@@ -1,0 +1,74 @@
+<nav class="fixed inset-x-0 top-0 z-50 border-b border-border bg-bg/85 backdrop-blur-md dark:border-border-dark dark:bg-bg-dark/85">
+  <div class="container-page">
+    <div class="flex h-16 items-center justify-between gap-4">
+      <a routerLink="/" class="text-lg font-semibold tracking-tight text-text dark:text-text-dark" (click)="closeMenu()">
+        {{ 'site.title' | t }}
+      </a>
+
+      <div class="hidden items-center gap-1 md:flex">
+        <a
+          *ngFor="let link of links"
+          [routerLink]="link.path"
+          routerLinkActive
+          [routerLinkActiveOptions]="{ exact: false }"
+          class="nav-link">
+          {{ link.label | t }}
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="hidden items-center gap-1 rounded-full border border-border p-1 sm:flex dark:border-border-dark">
+          <button
+            type="button"
+            (click)="setLang('fr')"
+            class="rounded-full px-3 py-1 text-xs font-semibold transition-colors"
+            [class.bg-brand-soft]="translate.lang() === 'fr'"
+            [class.text-brand]="translate.lang() === 'fr'"
+            [class.text-muted]="translate.lang() !== 'fr'"
+            [class.dark:text-muted-dark]="translate.lang() !== 'fr'">
+            FR
+          </button>
+          <button
+            type="button"
+            (click)="setLang('en')"
+            class="rounded-full px-3 py-1 text-xs font-semibold transition-colors"
+            [class.bg-brand-soft]="translate.lang() === 'en'"
+            [class.text-brand]="translate.lang() === 'en'"
+            [class.text-muted]="translate.lang() !== 'en'"
+            [class.dark:text-muted-dark]="translate.lang() !== 'en'">
+            EN
+          </button>
+        </div>
+
+        <button
+          type="button"
+          (click)="theme.toggle()"
+          class="rounded-full p-2 text-muted transition-colors hover:bg-subtle hover:text-brand dark:text-muted-dark dark:hover:bg-surface-dark dark:hover:text-text-dark"
+          [attr.aria-label]="theme.isDark() ? ('common.theme_light' | t) : ('common.theme_dark' | t)">
+          {{ theme.isDark() ? '☀' : '☾' }}
+        </button>
+
+        <button
+          type="button"
+          (click)="toggleMenu()"
+          class="rounded-full p-2 text-muted transition-colors hover:bg-subtle hover:text-brand md:hidden dark:text-muted-dark dark:hover:bg-surface-dark"
+          [attr.aria-expanded]="menuOpen()"
+          [attr.aria-label]="'common.menu' | t">
+          {{ menuOpen() ? '✕' : '☰' }}
+        </button>
+      </div>
+    </div>
+
+    @if (menuOpen()) {
+      <div class="flex flex-col gap-1 border-t border-border pb-4 pt-2 md:hidden dark:border-border-dark">
+        <a
+          *ngFor="let link of links"
+          [routerLink]="link.path"
+          (click)="closeMenu()"
+          class="rounded-xl px-3 py-2 text-sm font-medium text-text transition-colors hover:bg-subtle dark:text-text-dark dark:hover:bg-surface-dark">
+          {{ link.label | t }}
+        </a>
+      </div>
+    }
+  </div>
+</nav>

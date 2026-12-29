@@ -1,0 +1,47 @@
+<section class="py-24 px-4 max-w-5xl mx-auto">
+  <app-section-title title="resume.title" subtitle="resume.subtitle" />
+
+  <div class="grid lg:grid-cols-2 gap-12">
+    <div class="space-y-12">
+      <h3 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white mb-8 border-b-2 border-blue-500 pb-4">
+        {{ 'resume.education' | t }}
+      </h3>
+      <div *ngFor="let edu of data.getEducations()" class="space-y-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="text-xl font-bold text-gray-900 dark:text-white">{{ edu.degree }}</span>
+            <span class="text-sm font-medium text-blue-600 dark:text-blue-400 ml-3">· {{ edu.period }}</span>
+          </div>
+          <div class="text-right hidden md:block">
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ edu.location }}</p>
+          </div>
+        </div>
+        <p class="text-gray-600 dark:text-gray-400">{{ edu.school }}</p>
+        <ul class="text-sm text-gray-600 dark:text-gray-400 list-disc list-inside mt-2 space-y-1">
+          <li *ngFor="let detail of edu.details">{{ detail }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="space-y-12">
+      <h3 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white mb-8 border-b-2 border-purple-500 pb-4">
+        {{ 'resume.experiences' | t }}
+      </h3>
+      <div *ngFor="let exp of data.getExperiences()" class="space-y-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="text-xl font-bold text-gray-900 dark:text-white">{{ exp.title }}</span>
+            <span class="text-sm font-medium text-blue-600 dark:text-blue-400 ml-3">· {{ exp.period }}</span>
+          </div>
+          <div class="text-right hidden md:block">
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{{ exp.location }}</p>
+          </div>
+        </div>
+        <p class="text-gray-600 dark:text-gray-400">{{ exp.company }}</p>
+        <ul class="text-sm text-gray-600 dark:text-gray-400 list-disc list-inside mt-2 space-y-1">
+          <li *ngFor="let desc of exp.description">{{ desc }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

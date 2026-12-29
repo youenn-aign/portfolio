@@ -1,0 +1,171 @@
+@import 'tailwindcss';
+
+/* =========================================
+   Thème sombre — variantes Tailwind v4
+   ========================================= */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================
+   Palette + typographie (source unique de vérité)
+   ========================================= */
+@theme {
+  /* Palette Sean Halpin — fond beige chaud, texte vert forêt profond */
+  --color-bg: #EDE7DE;
+  --color-bg-dark: #0d1211;
+  --color-surface: #ffffff;
+  --color-surface-dark: #151a19;
+
+  /* Texte */
+  --color-text: #025A4E;
+  --color-text-dark: #e9e5db;
+  --color-muted: #5b6862;
+  --color-muted-dark: #9a9f97;
+
+  /* Bordures */
+  --color-border: #d9d1c1;
+  --color-border-dark: #252b2a;
+  --color-subtle: #f5f2ea;
+  --color-subtle-border: #e8e2d4;
+
+  /* Marque (dérivés de la palette Sean Halpin) */
+  --color-ink: #025A4E;
+  --color-ink-soft: #123d33;
+  --color-brand: #025A4E;
+  --color-brand-hover: #01443b;
+  --color-brand-soft: #dcebe3;
+
+  /* Accent secondaire (ponctuel) */
+  --color-accent: #d96b4a;
+  --color-accent-soft: #f6e3da;
+
+  /* Chaînes pour les dégradés */
+  --color-brand-blue: #025A4E;
+  --color-brand-purple: #7a5bd6;
+  --color-brand-pink: #d96b4a;
+
+  /* Typographie Sean Halpin : police "gt" + fallbacks système */
+  --font-sans: gt, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Canta, sans-serif;
+  --font-display: gt, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Canta, sans-serif;
+}
+
+/* =========================================
+   Base
+   ========================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg text-text font-sans antialiased transition-colors duration-300;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+.dark body {
+  @apply bg-bg-dark text-text-dark;
+}
+
+/* Composants Angular : block par défaut (aucun style par composant) */
+app-root,
+app-layout,
+app-navbar,
+app-about,
+app-skills,
+app-resume,
+app-projects,
+app-contact {
+  display: block;
+}
+
+/* =========================================
+   Layout / sections
+   ========================================= */
+.container-page {
+  @apply mx-auto w-full max-w-7xl px-6 md:px-8;
+}
+
+.section {
+  @apply py-20 md:py-28;
+}
+
+/* =========================================
+   Boutons
+   ========================================= */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white
+    transition-all duration-300 hover:bg-brand-hover hover:shadow-lg hover:shadow-brand/20
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand
+    disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-text
+    transition-colors duration-300 hover:border-brand hover:text-brand
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+}
+
+.btn-demo {
+  @apply inline-flex items-center justify-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-bg
+    transition-colors duration-300 hover:bg-ink-soft
+    dark:bg-surface-dark dark:text-text-dark dark:hover:bg-ink;
+}
+
+/* =========================================
+   Liens de navigation
+   ========================================= */
+.nav-link {
+  @apply rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors duration-300
+    hover:text-text
+    dark:text-muted-dark dark:hover:text-text-dark;
+}
+
+.nav-link-active {
+  @apply bg-brand-soft text-brand dark:bg-brand/20 dark:text-text-dark;
+}
+
+/* =========================================
+   Cartes
+   ========================================= */
+.card {
+  @apply rounded-3xl border border-border bg-surface transition-all duration-500
+    dark:border-border-dark dark:bg-surface-dark;
+}
+
+.card-hover {
+  @apply hover:-translate-y-1 hover:border-brand hover:shadow-xl hover:shadow-black/5;
+}
+
+/* =========================================
+   Badges
+   ========================================= */
+.badge-tech {
+  @apply rounded-full border border-border bg-subtle px-3 py-1 text-xs font-medium text-muted
+    dark:border-border-dark dark:bg-surface-dark dark:text-muted-dark;
+}
+
+/* =========================================
+   Séparateurs
+   ========================================= */
+.rule {
+  @apply border-border dark:border-border-dark;
+}
+
+/* =========================================
+   Dégradés
+   ========================================= */
+.bg-gradient-brand {
+  background: linear-gradient(135deg, var(--color-brand-blue) 0%, var(--color-brand-purple) 50%, var(--color-brand-pink) 100%);
+}
+
+.bg-gradient-brand-soft {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-brand-blue) 12%, transparent) 0%, color-mix(in srgb, var(--color-brand-purple) 8%, transparent) 100%);
+}
+
+/* =========================================
+   Formulaires
+   ========================================= */
+.input {
+  @apply w-full rounded-xl border border-border bg-surface px-4 py-3 text-text
+    placeholder:text-muted transition-colors
+    focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25
+    dark:border-border-dark dark:bg-surface-dark dark:text-text-dark;
+}

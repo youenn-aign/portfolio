@@ -1,0 +1,15 @@
+<section class="py-24 px-4 max-w-7xl mx-auto">
+  <app-section-title title="projects.title" subtitle="projects.subtitle" />
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <app-project-card
+      *ngFor="let project of data.getProjects()"
+      [title]="project.title"
+      [description]="project.shortDescription"
+      [image]="project.image"
+      [year]="project.year"
+      [technologies]="project.technologies"
+      [githubUrl]="project.githubUrl"
+      [demoUrl]="project.demoUrl"></app-project-card>
+  </div>
+</section>

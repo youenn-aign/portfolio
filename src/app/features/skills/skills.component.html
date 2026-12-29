@@ -1,0 +1,16 @@
+<section class="py-24 px-4 max-w-6xl mx-auto">
+  <app-section-title title="skills.title" subtitle="skills.subtitle" />
+
+  <div *ngFor="let group of skillsByCategory()" class="mb-16">
+    <h3 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white mb-8 flex items-center gap-3">
+      <span class="w-1 h-12" [class]="categoryColor(group.category)"></span>
+      {{ categoryLabel(group.category) | t }}
+    </h3>
+    <div class="grid md:grid-cols-3 gap-6">
+      <app-skill-card
+        *ngFor="let skill of group.skills"
+        [name]="skill.name"
+        [level]="skill.level"></app-skill-card>
+    </div>
+  </div>
+</section>

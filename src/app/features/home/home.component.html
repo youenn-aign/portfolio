@@ -1,0 +1,46 @@
+<!-- Hero section — Sean Halpin style -->
+<section class="py-24 px-4 min-h-[80vh] flex flex-col justify-center">
+  <div class="container-page">
+    <div class="max-w-4xl">
+      <h1 class="text-9xl md:text-[114px] font-bold tracking-tight text-text leading-none mb-8">
+        {{ 'hero.title' | t: { name: 'Youenn' } }}
+      </h1>
+      <p class="text-xl md:text-2xl text-muted max-w-2xl mb-12 leading-relaxed">
+        {{ 'hero.subtitle' | t }}
+      </p>
+      <a routerLink="/about" class="btn-primary">
+        {{ 'hero.about_cta' | t }} →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- In Progress section -->
+<section class="py-24 px-4 max-w-7xl mx-auto">
+  <div class="text-center mb-16">
+    <h2 class="text-5xl md:text-6xl font-bold tracking-tight text-text mb-4 leading-none">
+      {{ 'in_progress.title' | t }}
+    </h2>
+    <p class="text-xl md:text-2xl text-muted max-w-2xl mx-auto">
+      {{ 'in_progress.subtitle' | t }}
+    </p>
+  </div>
+</section>
+
+<!-- Projets en vedette (grille Sean Halpin) -->
+<section class="py-24 px-4 max-w-7xl mx-auto">
+  <div class="grid md:grid-cols-2 gap-8">
+    @for (project of data.getProjects(); track project.id) {
+      <app-project-card
+        *ngIf="project.featured"
+        [title]="project.title"
+        [description]="project.shortDescription"
+        [image]="project.image"
+        [year]="project.year"
+        [technologies]="project.technologies"
+        [githubUrl]="project.githubUrl"
+        [demoUrl]="project.demoUrl">
+      </app-project-card>
+    }
+  </div>
+</section>
